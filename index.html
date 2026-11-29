@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUNTER KA TOSS</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#020711;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  color:#fff;
+}
+
+.page{
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(12px,3vh,35px) 7%;
+  background:
+  radial-gradient(ellipse at 50% 24%,#123d70 0%,#07172d 32%,#020711 70%);
+}
+
+.logo-area{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.logo-ring{
+  width:clamp(125px,25vh,220px);
+  aspect-ratio:1;
+  border-radius:50%;
+  padding:9px;
+  border:3px solid #178bff;
+  box-shadow:0 0 20px #087cff,0 0 55px #087cff55;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo-ring:before{
+  content:"";
+  position:absolute;
+  inset:-17px;
+  border:1px dashed #70bfff;
+  border-radius:50%;
+  opacity:.7;
+}
+
+.logo{
+  width:100%;
+  height:100%;
+  border:7px solid #000;
+  border-radius:50%;
+  background:#fff;
+  color:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Georgia,serif;
+  font-size:clamp(32px,9vh,68px);
+  font-weight:900;
+}
+
+.status{
+  margin-top:25px;
+  padding:10px 22px;
+  border:1px solid #28639e;
+  border-radius:30px;
+  color:#c4e2ff;
+  font-size:clamp(10px,2vh,15px);
+  letter-spacing:3px;
+  background:#102441;
+  font-weight:bold;
+}
+
+.dot{
+  display:inline-block;
+  height:11px;
+  width:11px;
+  background:#00e879;
+  border-radius:50%;
+  box-shadow:0 0 10px #00ff88;
+  margin-right:8px;
+}
+
+h1{
+  font-size:clamp(27px,7vw,55px);
+  letter-spacing:4px;
+  margin:27px 0 30px;
+  text-align:center;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.features{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.feature{
+  min-height:clamp(53px,9vh,76px);
+  border:1px solid #24436d;
+  border-radius:19px;
+  background:linear-gradient(110deg,#0b1b35,#081225);
+  display:flex;
+  align-items:center;
+  padding:10px 15px;
+  box-shadow:0 0 5px #167aff22;
+  font-size:clamp(12px,3.1vw,19px);
+  font-weight:bold;
+  color:#d9e8ff;
+}
+
+.symbol{
+  width:43px;
+  height:43px;
+  min-width:43px;
+  border-radius:13px;
+  margin-right:15px;
+  background:#123a67;
+  border:1px solid #287bc0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+}
+
+.check{
+  margin-left:auto;
+  color:#64b1ff;
+  font-size:22px;
+}
+
+.join{
+  width:100%;
+  min-height:clamp(76px,13vh,125px);
+  margin-top:clamp(20px,4vh,40px);
+  border-radius:100px;
+  border:2px solid #72baff;
+  background:linear-gradient(110deg,#168dfb,#0750e9);
+  box-shadow:0 0 20px #087cffaa,0 0 45px #087cff55;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  text-decoration:none;
+  color:#fff;
+  font-size:clamp(20px,5vw,36px);
+  font-weight:900;
+  text-align:center;
+  padding:10px 16px;
+  animation:glow 1.2s infinite alternate;
+}
+
+@keyframes glow{
+  from{
+    box-shadow:0 0 8px #168bff,0 0 18px #168bff;
+    border-color:#75c5ff;
+  }
+  to{
+    box-shadow:0 0 20px #00aaff,0 0 45px #087cff,0 0 65px #087cff;
+    border-color:#fff;
+  }
+}
+
+.telegram{
+  font-size:clamp(25px,7vw,42px);
+}
+
+.small{
+  color:#9caec5;
+  text-align:center;
+  font-size:clamp(10px,2.7vw,17px);
+  margin-top:18px;
+}
+
+.small b{
+  color:#55caff;
+}
+
+hr{
+  width:100%;
+  border:0;
+  border-top:1px solid #26334a;
+  margin-top:clamp(20px,4vh,38px);
+}
+
+.footer{
+  text-align:center;
+  color:#68758b;
+  font-size:clamp(10px,2.6vw,16px);
+  line-height:1.7;
+  margin-top:17px;
+}
+
+@media(max-height:700px){
+  .logo-ring{width:105px;}
+  .status{margin-top:15px;padding:7px 15px;}
+  h1{margin:15px 0 17px;}
+  .features{gap:8px;}
+  .feature{min-height:48px;}
+  .symbol{width:35px;height:35px;min-width:35px;}
+  .join{margin-top:15px;min-height:65px;}
+  hr{margin-top:15px;}
+  .footer{margin-top:10px;}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <div class="logo-area">
+    <div class="logo-ring">
+      <div class="logo">PKT</div>
+    </div>
+
+    <div class="status">
+      <span class="dot"></span> DAILY UPDATES
+    </div>
+  </div>
+
+  <h1>PUNTER KA TOSS</h1>
+
+  <div class="features">
+    <div class="feature">
+      <div class="symbol">🛡</div>
+      No spam, only genuine updates
+      <span class="check">✓</span>
+    </div>
+
+    <div class="feature">
+      <div class="symbol">💡</div>
+      Easy-to-understand information
+      <span class="check">✓</span>
+    </div>
+
+    <div class="feature">
+      <div class="symbol">♧</div>
+      Real-time alerts & notifications
+      <span class="check">✓</span>
+    </div>
+  </div>
+
+  <a class="join"
+     href="https://t.me/+4ALYAT-54OFmNDVl"
+     target="_blank">
+    <span class="telegram">➤</span>
+    <span>JOIN CHANNEL<br>NOW</span>
+    <span>➜</span>
+  </a>
+
+  <div class="small">
+    <b>Free</b> · Takes 5 seconds · Opens in Telegram
+  </div>
+
+  <hr>
+
+  <div class="footer">
+    Telegram is a separate app. Content is for
+    information only. No guarantees of any result.
+  </div>
+
+</div>
+</body>
+</html>
